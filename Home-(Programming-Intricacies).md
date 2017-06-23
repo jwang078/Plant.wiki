@@ -1,1 +1,0 @@
-Hello! This section is a reference for programmers of this project (who are they??).
