@@ -3,4 +3,4 @@
 
 ## Programming Intricacies
 
-[File Management](https://github.com/himty/Plant/wiki/File-Management-(Programming-Intricacies))
+[Plant File Storage](https://github.com/himty/Plant/wiki/Plant-File-Storage-(Programming-Intricacies))
