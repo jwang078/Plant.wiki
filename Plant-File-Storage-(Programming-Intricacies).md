@@ -25,10 +25,6 @@ Make sure the file exists:
             }
         }
 
-        for (String s : plantList) {
-            Log.i(TAG, s);
-        }
-
 ## 2. Read objects in
 
 Open a ObjectInputStream and .readObject():
