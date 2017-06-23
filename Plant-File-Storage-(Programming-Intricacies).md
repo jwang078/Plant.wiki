@@ -2,6 +2,8 @@ Plant objects (see [code](https://github.com/himty/Plant/blob/master/java%20src/
 
 A Plant file is named `_plt_name_of_plant.txt` automatically (eg: `_plt_bob_the_builder.txt`). Everything is lowercase, consecutive spaces are removed, and spaces are replaced by underscores (`name.trim().replace(" ", "_").toLowerCase()` and `formatPlantName()`--see EditPlantActivity). The `_plt_` at the beginning of the file distinguishes Plant files from any other information that may be stored in that directory.
 
+Note that these files still exist after reinstalling the apk when debugging (and possibly still exist after the user uninstalls the app--a problem :/);
+
 # Accessing Files
 
 ## 1a. If you know the plant's name already
@@ -14,13 +16,18 @@ Make sure the file exists:
 
 ## 1b. If you want to find all Plant files
 
+    ArrayList<String> plantList = new ArrayList();
     File[] list = getFilesDir().listFiles();
-        if(list!=null)
-            for (File fil : list) {
-                if (fil.getName().substring(0,5).equals("_plt_")) {
-                    Log.i(TAG, fil.getName()); //HOORAY!!!
-                }
+    if(list!=null)
+        for (File fil : list) {
+            if (fil.getName().substring(0,5).equals("_plt_")) {
+                plantList.add(fil.getName());
             }
+        }
+
+        for (String s : plantList) {
+            Log.i(TAG, s);
+        }
 
 ## 2. Read objects in
 
