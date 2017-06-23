@@ -2,14 +2,29 @@ Plant objects (see [code](https://github.com/himty/Plant/blob/master/java%20src/
 
 A Plant file is named `_plt_name_of_plant.txt` automatically (eg: `_plt_bob_the_builder.txt`). Everything is lowercase, consecutive spaces are removed, and spaces are replaced by underscores (`name.trim().replace(" ", "_").toLowerCase()` and `formatPlantName()`--see EditPlantActivity). The `_plt_` at the beginning of the file distinguishes Plant files from any other information that may be stored in that directory.
 
-When accessing a file, first make sure the file exists:
+# Accessing Files
 
-    boolean exists = (new File(getFileDir()+"/_plt_plant_name.txt")).exists();
+## 1a. If you know the plant's name already
 
+Make sure the file exists:
 
-Then, open a ObjectInputStream and .readObject().
+    if((new File(getFileDir()+"/_plt_plant_name.txt")).exists()) {
+        //do 2nd step below
+    }
 
-Code:
+## 1b. If you want to find all Plant files
+
+    File[] list = getFilesDir().listFiles();
+        if(list!=null)
+            for (File fil : list) {
+                if (fil.getName().substring(0,5).equals("_plt_")) {
+                    Log.i(TAG, fil.getName()); //HOORAY!!!
+                }
+            }
+
+## 2. Read objects in
+
+Open a ObjectInputStream and .readObject():
 
     try {
          FileInputStream fis = openFileInput("_plt_" + "name_of_plant" + ".txt");
