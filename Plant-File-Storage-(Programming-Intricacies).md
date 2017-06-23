@@ -4,7 +4,7 @@ A Plant file is named `_plt_name_of_plant.txt` automatically (eg: `_plt_bob_the_
 
 When accessing a file, first make sure the file exists:
 
-    boolean exists = (new File plantFile = new File(getFileDir()+"/_plt_plant_name.txt")).exists();
+    boolean exists = (new File(getFileDir()+"/_plt_plant_name.txt")).exists();
 
 
 Then, open a ObjectInputStream and .readObject().
