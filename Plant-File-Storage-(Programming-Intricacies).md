@@ -14,12 +14,13 @@ Code:
     try {
          FileInputStream fis = openFileInput("_plt_" + "name_of_plant" + ".txt");
          ObjectInputStream is = new ObjectInputStream(fis);
-         Plant testplant = (Plant) is.readObject();
+         Plant testplant = (Plant) is.readObject(); //HOORAY!!!
          is.close();
          fis.close();
-         Log.i(TAG, testplant.species); //or any other characteristic in Plant class
      }
      catch (Exception e) {
          e.printStackTrace();
          Log.e(TAG, "Error: Cannot read from plant file");
      }
+    
+    Log.i(TAG, testplant.species); //or any other characteristic in Plant class
