@@ -16,6 +16,8 @@ Make sure the file exists:
 
 ## 1b. If you want to find all Plant files
 
+Search through the `getFilesDir()` directory and save all Plant names:
+
     ArrayList<String> plantList = new ArrayList();
     File[] list = getFilesDir().listFiles();
     if(list!=null)
