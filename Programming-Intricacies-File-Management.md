@@ -7,6 +7,7 @@ When accessing a file, first make sure the file exists:
     <insert code here> (untested-> File plantFile = new File(getFileDir()+"/_plt_plant_name.txt"); plantFile.exists();)
 
 Then, open a ObjectInputStream and .readObject().
+
 Code:
 
     try {
