@@ -27,7 +27,7 @@ Search through the `getFilesDir()` directory and save all Plant names:
             }
         }
 
-## 2. Read objects in
+## 2. Read object data from the file
 
 Open a ObjectInputStream and .readObject():
 
@@ -44,3 +44,13 @@ Open a ObjectInputStream and .readObject():
      }
     
     Log.i(TAG, testplant.species); //or any other characteristic in Plant class
+
+## 3. Delete a file
+
+If you have a File object:
+
+    plantFile.delete();
+
+If you have a plant name:
+
+    new File(getFilesDir()+"/"+plantFileName).delete();
